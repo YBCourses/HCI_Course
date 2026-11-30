@@ -2,8 +2,8 @@ import { slide7 } from '../session7Helpers';
 import type { Slide7 } from '../session7Types';
 
 /**
- * SESSION 7 · ACT 5 · GRIDS, LAYOUT AND SYSTEMS (35 min), slides 39-47 of the plan.
- * Minutes per slide: 1 + 3 + 7 + 3 + 3 + 7 + 3 + 6 + 2 = 35.
+ * SESSION 7 · ACT 5 · GRIDS, LAYOUT AND SYSTEMS (39 min), slides 39-48 of the plan.
+ * Minutes per slide: 1 + 3 + 7 + 3 + 3 + 7 + 3 + 6 + 2 + 4 = 39 (the last one briefs the Workshop).
  * Case numbers (1920 x 1080, 12 columns, gutter 24, margin 32) are "in our case".
  */
 export const ACT_5_SLIDES: Slide7[] = [
@@ -356,6 +356,40 @@ export const ACT_5_SLIDES: Slide7[] = [
       script:
         'Two minutes, with your partner. Write six tokens for your project: a name and a value for each. For example color-main, color-text, size-body, space-inside, space-between and color-change. The values already exist from your type scale, spacing scale and palette. Next to each, write one short rule: when it is used and where it is not. Name the role, not the colour: color-late, not color-amber. In the bakery: size-body is forty, space-between is twenty-four, and color-change is only for a change that needs action now.',
       tip: 'Read the Fresh Batch model once, then start the timer. Walk the room quietly. Privately hint at teams that named a value instead of a role. Say the time at 1 minute left. Nobody presents; close the act with a silent look at the six names.',
+    },
+  ),
+  // 48 · checklist: the workshop briefing (4 min), last slide before the studio
+  slide7(
+    5,
+    'concept_model',
+    {
+      kind: 'checklist',
+      heading: {
+        title: 'The Workshop: Waiting Room',
+        subtitle: 'One big practical, in your team of two',
+        badge: { icon: 'clock', label: 'Practical', value: 'Team of two' },
+      },
+      items: [
+        { icon: 'target', title: 'The brief', text: 'A wall screen for an emergency-room waiting area, read from 5 m in 3 seconds.' },
+        { icon: 'layers', title: 'Build the screen', text: 'Place the parts on the grid: now called, queue, levels, wait, notice, footer.' },
+        { icon: 'eye', title: 'Choose your look', text: 'Your own colours, sizes and spacing. There is no single right answer.' },
+        { icon: 'check', title: 'Test it', text: 'Distance, glare, grey, colour-blind, squint, right-to-left, and an alert arriving.' },
+        { icon: 'flag', title: 'Show it at the end', text: 'Nothing to hand in: you show me your screen. Export a PNG if you want to keep it.' },
+      ],
+      footer: 'Open the WORKSHOP button at the top of the course. Colours start empty: you choose them.',
+    },
+    {
+      t: 4,
+      points: [
+        'The Workshop is the big practical of Session 7: every concept from Acts 2 to 5 (type, space, colour, grids) applied in one playground, in the course app, by each team of two.',
+        'The brief: a wall screen in an emergency-room waiting area. People are anxious, of all ages, and read it from about 5 m in about 3 seconds, with glare. It shows who is called now, the estimated wait, the queue with triage levels, a notice, and a reassuring footer. When an alert arrives it must be seen first. Tickets only: no patient names.',
+        'What they build: place the parts on a 12-column grid, set sizes, weights and spacing, and build their own palette from scratch with the colour picker (the palette starts empty). Triage levels are never colour alone: always a word too.',
+        'What they use to test: distance (1, 3, 5 m), flash for 3 seconds, haze and glare, grey and colour-blind views, squint, right-to-left mirroring, the phone version, and the "Alert arrives" state. The Checks tab gives facts (contrast ratios, smallest text, what is seen first), never a score.',
+        'No right answer and nothing to hand in: the lecturer walks round, and at the end of the session teams show their screen at their table. A PNG export is available. Work is saved in the browser.',
+      ],
+      script:
+        'Before the studio, here is your workshop. One big practical, with your partner. The scenario: a wall screen in an emergency-room waiting area. People are anxious, of every age, and read it from five metres in three seconds, with glare. You place the parts on a grid: who is called now, the wait, the queue with its levels, a notice, a footer. You choose your own colours, your sizes, your spacing. Your palette starts empty. Then you test it: distance, glare, grey, colour-blind, squint, right to left, and an alert arriving, which must be seen first. There is no single right answer, and nothing to hand in: at the end you show me your screen. You find it under the Workshop button at the top.',
+      tip: 'Click the five items one at a time, from the brief to showing it at the end. Pause 5 seconds for silent reading, then say the Workshop button is at the top of the course. Take written questions at the lectern afterwards, not in front of the room.',
     },
   ),
 ];

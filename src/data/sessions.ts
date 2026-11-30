@@ -86,7 +86,7 @@ export const COURSE_SESSIONS: SessionInfo[] = [
     status: 'upcoming',
     description: 'A bridge that replays the whole chain from idea to behaviour, then type scales and reading distance, spacing and visual hierarchy, colour and contrast ratios, grids and right-to-left layouts, and tokens, with a studio that builds the Interface Pack.',
     actCount: 6,
-    slideCount: 57,
+    slideCount: 58,
   },
   {
     id: 8,
