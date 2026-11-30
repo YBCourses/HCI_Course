@@ -3,7 +3,7 @@ import { X, RefreshCw, LogOut, Plus, Trash2, Users, ListChecks, TriangleAlert, P
 import { UM6PLogo } from '../brand/UM6PLogo';
 import { STATUS_STYLE } from '../projects/ProgressStrip';
 import { PROJECTS } from '../../data/projects';
-import { BUILT_SESSIONS, refreshReleases, setReleasesLocal, useReleases } from '../../lib/releases';
+import { BUILT_SESSIONS, WORKSHOP_ID, refreshReleases, setReleasesLocal, useReleases } from '../../lib/releases';
 import { COURSE_SESSIONS } from '../../data/sessions';
 import {
   STATUS_LABEL,
@@ -214,6 +214,21 @@ const SessionsTab: React.FC<{ act: Act }> = ({ act }) => {
             </div>
           );
         })}
+        <div className="flex items-center gap-4 px-4 py-3">
+          <span className="text-xs font-mono font-bold text-[#E5391C] w-10">WS</span>
+          <div className="flex-1 min-w-0">
+            <div className="text-sm font-semibold truncate">Interface Workshop (practical session)</div>
+            <div className="text-xs text-[#6E6D70]">{releases[WORKSHOP_ID] === true ? 'Open to students' : 'Hidden from students'}</div>
+          </div>
+          <button
+            role="switch"
+            aria-checked={releases[WORKSHOP_ID] === true}
+            onClick={() => toggle(WORKSHOP_ID)}
+            className={`relative w-12 h-7 rounded-full transition-colors cursor-pointer ${releases[WORKSHOP_ID] === true ? 'bg-emerald-500' : 'bg-[#B0AEB2]'}`}
+          >
+            <span className={`absolute top-1 left-1 w-5 h-5 rounded-full bg-white shadow transition-transform ${releases[WORKSHOP_ID] === true ? 'translate-x-5' : ''}`} />
+          </button>
+        </div>
       </div>
     </div>
   );

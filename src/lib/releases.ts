@@ -2,9 +2,13 @@ import { useEffect, useSyncExternalStore } from 'react';
 import { fetchReleases } from './backend';
 
 /** Sessions that have slides in the app. */
-export const BUILT_SESSIONS = [1, 2, 3, 4, 5];
+/** The Interface Workshop (practical session) shares the release switch table, as row 12. */
+export const WORKSHOP_ID = 12;
+export const BUILT_SESSIONS = [1, 2, 3, 4, 5, 6, 7];
 /** Used until the database answers (or when it cannot): the two finished sessions stay open. */
-const DEFAULT_RELEASED: Record<number, boolean> = { 1: true, 2: true };
+/** Session 7 and the Interface Workshop are open to students from now on, whatever the database says. */
+const FORCED_OPEN: Record<number, boolean> = { 7: true, [WORKSHOP_ID]: true };
+const DEFAULT_RELEASED: Record<number, boolean> = { 1: true, 2: true, ...FORCED_OPEN };
 
 let state: Record<number, boolean> = DEFAULT_RELEASED;
 /** True once the database answered (or failed, or took too long): until then nothing is shown to students. */
@@ -15,12 +19,12 @@ const emit = () => listeners.forEach((l) => l());
 export const refreshReleases = async () => {
   const timeout = new Promise<null>((resolve) => setTimeout(() => resolve(null), 4000));
   const next = await Promise.race([fetchReleases(), timeout]);
-  if (next) state = next;
+  if (next) state = { ...next, ...FORCED_OPEN };
   ready = true;
   emit();
 };
 export const setReleasesLocal = (next: Record<number, boolean>) => {
-  state = next;
+  state = { ...next, ...FORCED_OPEN };
   emit();
 };
 
