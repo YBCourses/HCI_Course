@@ -91,13 +91,13 @@ export const COURSE_SESSIONS: SessionInfo[] = [
   {
     id: 8,
     sessionNumber: 'SESSION 08',
-    title: 'Rapid Prototyping & Wireframing',
-    subtitle: 'Low-Fidelity Paper Prototyping to High-Fidelity Interactive State',
+    title: 'Prototype',
+    subtitle: 'Rapid Prototyping & Wireframing: Paper, Clicks and Fidelity',
     durationHours: 4,
     status: 'upcoming',
-    description: 'Wizard of Oz testing, paper prototyping mechanics, Figma interactive state management, micro-animations, and fidelity tradeoffs.',
-    actCount: 5,
-    slideCount: 40,
+    description: 'The three packs recalled, then fidelity and paper prototyping, clickable low and mid fidelity with states, high fidelity with the Interface Pack applied, quick testing, and a long studio in the Prototype Lab.',
+    actCount: 6,
+    slideCount: 44,
   },
   {
     id: 9,

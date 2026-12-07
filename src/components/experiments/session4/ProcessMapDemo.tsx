@@ -97,16 +97,27 @@ const IFACE_ARTIFACT: Record<number, string> = {
   6: 'Type scale 32 / 40 / 50 / 63 / 78 px, spacing scale 4 to 48, a palette with contrast ratios, and the NOW screen laid out on a 12-column grid.',
 };
 
+// Prototype mode: S4 to S8 outputs/artifacts as they stand after Session 8.
+const PROTO_OUT: Record<number, string> = {
+  ...IFACE_OUT,
+  7: 'The Prototype Pack: paper photos, the four screens exported from the Lab, the task script, quick-test notes and a decision list',
+};
+const PROTO_ARTIFACT: Record<number, string> = {
+  ...IFACE_ARTIFACT,
+  7: 'Prototype of "Handle a late change" (4 screens) on paper, low, mid and high fidelity, plus a task script ("A change just arrived...") and test notes.',
+};
+
 const BTN = 'rounded-xl px-5 py-3.5 text-[24px] font-bold flex items-center gap-2';
 const SECONDARY = `${BTN} bg-white border border-[#E8E2D9] text-[#525254] hover:bg-stone-100`;
 const PRIMARY = `${BTN} bg-[#E5391C] hover:bg-[#C92B10] text-white disabled:opacity-40 disabled:hover:bg-[#E5391C]`;
 
-export const ProcessMapDemo: React.FC<{ here: 'user' | 'need' | 'structure' | 'interaction' | 'interface' }> = ({ here }) => {
-  const hereIdx = here === 'user' ? 2 : here === 'need' ? 3 : here === 'structure' ? 4 : here === 'interaction' ? 5 : 6;
+export const ProcessMapDemo: React.FC<{ here: 'user' | 'need' | 'structure' | 'interaction' | 'interface' | 'prototype' }> = ({ here }) => {
+  const hereIdx = here === 'user' ? 2 : here === 'need' ? 3 : here === 'structure' ? 4 : here === 'interaction' ? 5 : here === 'prototype' ? 7 : 6;
   const struct = here === 'structure';
   const inter = here === 'interaction';
   const iface = here === 'interface';
-  const outOf = (i: number) => (struct && STRUCT_OUT[i]) || (inter && INTER_OUT[i]) || (iface && IFACE_OUT[i]) || STAGES[i].out;
+  const proto = here === 'prototype';
+  const outOf = (i: number) => (struct && STRUCT_OUT[i]) || (inter && INTER_OUT[i]) || (iface && IFACE_OUT[i]) || (proto && PROTO_OUT[i]) || STAGES[i].out;
   const doneCount = hereIdx + 1;
   const [shown, setShown] = useState(doneCount);
   const [selected, setSelected] = useState<number | null>(null);
@@ -155,7 +166,7 @@ export const ProcessMapDemo: React.FC<{ here: 'user' | 'need' | 'structure' | 'i
         </button>
         <div className="flex-1" />
         <div className="text-[28px] text-[#525254]">
-          {here === 'user' ? 'After Session 3: ' : here === 'need' ? 'After Session 4: ' : struct ? 'After Session 5: ' : iface ? 'After Session 7: ' : 'After Session 6: '}
+          {here === 'user' ? 'After Session 3: ' : here === 'need' ? 'After Session 4: ' : struct ? 'After Session 5: ' : iface ? 'After Session 7: ' : proto ? 'After Session 8: ' : 'After Session 6: '}
           <b className="text-[#222222]">{doneCount} of 12 stages done</b>. Click any stage.
         </div>
       </div>
@@ -222,6 +233,13 @@ export const ProcessMapDemo: React.FC<{ here: 'user' | 'need' | 'structure' | 'i
             <AlertTriangle className="w-9 h-9 text-[#E5391C] flex-shrink-0" />
             <span>
               <b className="text-[#E5391C]">What is missing: the need.</b> We know the people and what the hall does to them. We still must say what the system has to do for them.
+            </span>
+          </>
+        ) : proto ? (
+          <>
+            <ArrowRight className="w-9 h-9 text-emerald-700 flex-shrink-0" />
+            <span>
+              <b className="text-emerald-700">Out of Session 8:</b> the Prototype Pack goes to Session 9, where it is evaluated: task completion, SUS and SEQ scores.
             </span>
           </>
         ) : iface ? (
@@ -299,7 +317,7 @@ export const ProcessMapDemo: React.FC<{ here: 'user' | 'need' | 'structure' | 'i
                   {selected < doneCount ? <FileText className="w-6 h-6" /> : <HelpCircle className="w-6 h-6" />}
                   {selected < doneCount ? 'Fresh Batch artifact' : 'The question it answers'}
                 </div>
-                <div className="text-[24px] leading-[1.25] text-[#222222]">{selected < doneCount ? (struct && STRUCT_ARTIFACT[selected]) || (inter && INTER_ARTIFACT[selected]) || (iface && IFACE_ARTIFACT[selected]) || sel.artifact || sel.question : sel.question}</div>
+                <div className="text-[24px] leading-[1.25] text-[#222222]">{selected < doneCount ? (struct && STRUCT_ARTIFACT[selected]) || (inter && INTER_ARTIFACT[selected]) || (iface && IFACE_ARTIFACT[selected]) || (proto && PROTO_ARTIFACT[selected]) || sel.artifact || sel.question : sel.question}</div>
               </div>
             </div>
           </>

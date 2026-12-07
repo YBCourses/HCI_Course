@@ -32,6 +32,8 @@ import { SlideRendererSession4 } from '../slides/SlideRendererSession4';
 import { SlideRendererSession5 } from '../slides/SlideRendererSession5';
 import { SlideRendererSession6 } from '../slides/SlideRendererSession6';
 import { SlideRendererSession7 } from '../slides/SlideRendererSession7';
+import { SlideRendererSession8 } from '../slides/SlideRendererSession8';
+import { SLIDES_DATA_SESSION_8, ACTS_METADATA_SESSION_8 } from '../../data/slidesSession8';
 import { SLIDES_DATA_SESSION_7, ACTS_METADATA_SESSION_7 } from '../../data/slidesSession7';
 import { SLIDES_DATA_SESSION_6, ACTS_METADATA_SESSION_6 } from '../../data/slidesSession6';
 import { SLIDES_DATA_SESSION_5, ACTS_METADATA_SESSION_5 } from '../../data/slidesSession5';
@@ -52,6 +54,7 @@ import { TeacherGate, useTeacherAuthed } from '../teacher/TeacherGate';
 
 const ProjectsHub = lazy(() => import('../projects/ProjectsHub'));
 const TeacherPanel = lazy(() => import('../teacher/TeacherPanel'));
+const PrototypeLab = lazy(() => import('../lab/PrototypeLab').then((m) => ({ default: m.PrototypeLab })));
 const Workshop = lazy(() => import('../workshop/Workshop').then((m) => ({ default: m.Workshop })));
 
 /** Teacher mode needs ?teacher in the URL AND a verified sign-in (e-mail one-time code); students never see it. */
@@ -105,14 +108,15 @@ export const SlideDeck: React.FC = () => {
   const canOpen = (id: number) => canOpenSession(id, releases, showTeacher);
   const canOpenWorkshop = showTeacher || releases[WORKSHOP_ID] === true;
   const [workshopOpen, setWorkshopOpen] = useState<boolean>(false);
+  const [labOpen, setLabOpen] = useState<boolean>(false);
   const nothingOpen = !BUILT_SESSIONS.some((id) => canOpen(id));
   const showTeacherRef = useRef<boolean>(false);
   showTeacherRef.current = showTeacher;
   const [isClassOpen, setIsClassOpen] = useState<boolean>(false);
 
   // Active session data source
-  const activeSlides = activeSessionId === 7 ? SLIDES_DATA_SESSION_7 : activeSessionId === 6 ? SLIDES_DATA_SESSION_6 : activeSessionId === 5 ? SLIDES_DATA_SESSION_5 : activeSessionId === 4 ? SLIDES_DATA_SESSION_4 : activeSessionId === 3 ? SLIDES_DATA_SESSION_3 : activeSessionId === 2 ? SLIDES_DATA_SESSION_2 : SLIDES_DATA;
-  const activeActs = activeSessionId === 7 ? ACTS_METADATA_SESSION_7 : activeSessionId === 6 ? ACTS_METADATA_SESSION_6 : activeSessionId === 5 ? ACTS_METADATA_SESSION_5 : activeSessionId === 4 ? ACTS_METADATA_SESSION_4 : activeSessionId === 3 ? ACTS_METADATA_SESSION_3 : activeSessionId === 2 ? ACTS_METADATA_SESSION_2 : ACTS_METADATA;
+  const activeSlides = activeSessionId === 8 ? SLIDES_DATA_SESSION_8 : activeSessionId === 7 ? SLIDES_DATA_SESSION_7 : activeSessionId === 6 ? SLIDES_DATA_SESSION_6 : activeSessionId === 5 ? SLIDES_DATA_SESSION_5 : activeSessionId === 4 ? SLIDES_DATA_SESSION_4 : activeSessionId === 3 ? SLIDES_DATA_SESSION_3 : activeSessionId === 2 ? SLIDES_DATA_SESSION_2 : SLIDES_DATA;
+  const activeActs = activeSessionId === 8 ? ACTS_METADATA_SESSION_8 : activeSessionId === 7 ? ACTS_METADATA_SESSION_7 : activeSessionId === 6 ? ACTS_METADATA_SESSION_6 : activeSessionId === 5 ? ACTS_METADATA_SESSION_5 : activeSessionId === 4 ? ACTS_METADATA_SESSION_4 : activeSessionId === 3 ? ACTS_METADATA_SESSION_3 : activeSessionId === 2 ? ACTS_METADATA_SESSION_2 : ACTS_METADATA;
 
   // --------------------------------------------------------------------------
   // ADAPTIVE UNIVERSAL DISPLAY & PROJECTION STATE
@@ -147,7 +151,7 @@ export const SlideDeck: React.FC = () => {
   useEffect(() => {
     if (landedRef.current || !releasesReady || window.location.hash) return;
     landedRef.current = true;
-    const latest = [7, 6, 5, 4, 3, 2, 1].find((id) => canOpenSession(id, releases, showTeacher));
+    const latest = [8, 7, 6, 5, 4, 3, 2, 1].find((id) => canOpenSession(id, releases, showTeacher));
     if (latest && latest !== activeSessionId) {
       setActiveSessionId(latest);
       setCurrentIndex(0);
@@ -157,7 +161,7 @@ export const SlideDeck: React.FC = () => {
   // If the session on screen is not open to students (yet, or any more), move to the latest open one.
   useEffect(() => {
     if (!canOpenSession(activeSessionId, releases, showTeacher)) {
-      const open = [7, 6, 5, 4, 3, 2, 1].find((id) => canOpenSession(id, releases, showTeacher));
+      const open = [8, 7, 6, 5, 4, 3, 2, 1].find((id) => canOpenSession(id, releases, showTeacher));
       if (open && open !== activeSessionId) {
         setIsDemoMode(false);
         setActiveSessionId(open);
@@ -512,6 +516,12 @@ export const SlideDeck: React.FC = () => {
                       onPrev={goToPrevSlide}
                       onSelect={setDemoSlideIndex}
                     />
+                  ) : activeSessionId === 8 ? (
+                    <SlideRendererSession8
+                      slide={currentSlide}
+                      onNextSlide={goToNextSlide}
+                      onOpenTimer={openTimerWithSettings}
+                    />
                   ) : activeSessionId === 7 ? (
                     <SlideRendererSession7
                       slide={currentSlide}
@@ -576,6 +586,12 @@ export const SlideDeck: React.FC = () => {
                       onNext={goToNextSlide}
                       onPrev={goToPrevSlide}
                       onSelect={setDemoSlideIndex}
+                    />
+                  ) : activeSessionId === 8 ? (
+                    <SlideRendererSession8
+                      slide={currentSlide}
+                      onNextSlide={goToNextSlide}
+                      onOpenTimer={openTimerWithSettings}
                     />
                   ) : activeSessionId === 7 ? (
                     <SlideRendererSession7
@@ -770,12 +786,33 @@ export const SlideDeck: React.FC = () => {
               >
                 S07
               </button>}
+              {canOpen(8) && <button
+                onClick={() => {
+                  setIsDemoMode(false);
+                  switchSession(8);
+                }}
+                className={`px-2 py-0.5 rounded text-[11px] font-mono font-bold transition-all cursor-pointer ${
+                  !isDemoMode && activeSessionId === 8
+                    ? 'bg-[#E5391C] text-white shadow-xs'
+                    : 'text-stone-600 hover:text-stone-900'
+                }`}
+                title="Switch to Session 8: Prototype"
+              >
+                S08
+              </button>}
               {canOpenWorkshop && <button
                 onClick={() => setWorkshopOpen(true)}
                 className="px-2 py-0.5 rounded text-[11px] font-mono font-bold transition-all cursor-pointer text-white bg-stone-800 hover:bg-[#E5391C] ml-1"
                 title="Interface Workshop: the practical session"
               >
                 WORKSHOP
+              </button>}
+              {canOpen(8) && <button
+                onClick={() => setLabOpen(true)}
+                className="px-2 py-0.5 rounded text-[11px] font-mono font-bold transition-all cursor-pointer text-white bg-stone-800 hover:bg-[#E5391C] ml-1"
+                title="Prototype Lab: the Session 8 studio tool"
+              >
+                LAB
               </button>}
             </div>
 
@@ -1154,6 +1191,12 @@ export const SlideDeck: React.FC = () => {
         isOpen={isTimerOpen}
         onClose={() => setIsTimerOpen(false)}
       />
+
+      {labOpen && canOpen(8) && (
+        <Suspense fallback={null}>
+          <PrototypeLab teacher={showTeacher} onClose={() => setLabOpen(false)} />
+        </Suspense>
+      )}
 
       {workshopOpen && canOpenWorkshop && (
         <Suspense fallback={null}>

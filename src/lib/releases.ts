@@ -4,10 +4,10 @@ import { fetchReleases } from './backend';
 /** Sessions that have slides in the app. */
 /** The Interface Workshop (practical session) shares the release switch table, as row 12. */
 export const WORKSHOP_ID = 12;
-export const BUILT_SESSIONS = [1, 2, 3, 4, 5, 6, 7];
+export const BUILT_SESSIONS = [1, 2, 3, 4, 5, 6, 7, 8];
 /** Used until the database answers (or when it cannot): the two finished sessions stay open. */
-/** Session 7 and the Interface Workshop are open to students from now on, whatever the database says. */
-const FORCED_OPEN: Record<number, boolean> = { 7: true, [WORKSHOP_ID]: true };
+/** Sessions 7 and 8 and the Interface Workshop are open to students from now on, whatever the database says. */
+const FORCED_OPEN: Record<number, boolean> = { 7: true, 8: true, [WORKSHOP_ID]: true };
 const DEFAULT_RELEASED: Record<number, boolean> = { 1: true, 2: true, ...FORCED_OPEN };
 
 let state: Record<number, boolean> = DEFAULT_RELEASED;
